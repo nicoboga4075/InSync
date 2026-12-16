@@ -13,13 +13,13 @@ IF %ERRORLEVEL% EQU 0 (
 set "NVM_HOME=%LOCALAPPDATA%\nvm"
 IF EXIST "%NVM_HOME%" (
     "%NVM_HOME%\nvm.exe" version >> "%LOG_FILE%" 2>&1
-    IF NOT EXIST "%NVM_HOME%\%LTS_NODE_VERSION%\node.exe" "%NVM_HOME%\nvm.exe" install %LTS_NODE_VERSION% >nul 2>&1
+    IF NOT EXIST "%NVM_HOME%\v%LTS_NODE_VERSION%\node.exe" "%NVM_HOME%\nvm.exe" install %LTS_NODE_VERSION% >nul 2>&1
 )
 
-IF EXIST "%NVM_HOME%\%LTS_NODE_VERSION%\node.exe" (
-    "%NVM_HOME%\%LTS_NODE_VERSION%\node.exe" -v >> "%LOG_FILE%" 2>&1
-    "%NVM_HOME%\%LTS_NODE_VERSION%\npm.cmd" -v >> "%LOG_FILE%" 2>&1
-    "%NVM_HOME%\%LTS_NODE_VERSION%\node.exe" "C:\Workspace\InSync\host.js" 2>> "%LOG_FILE%"
+IF EXIST "%NVM_HOME%\v%LTS_NODE_VERSION%\node.exe" (
+    "%NVM_HOME%\v%LTS_NODE_VERSION%\node.exe" -v >> "%LOG_FILE%" 2>&1
+    call "%NVM_HOME%\v%LTS_NODE_VERSION%\npm.cmd" -v >> "%LOG_FILE%" 2>&1
+    "%NVM_HOME%\v%LTS_NODE_VERSION%\node.exe" "C:\Workspace\InSync\host.js" 2>> "%LOG_FILE%"
     goto :end
 )
 
@@ -33,7 +33,7 @@ IF NOT EXIST "%NODE_HOME%" (
 
 IF EXIST "%LOCALAPPDATA%\Programs\nodejs\node.exe" (
     "%NODE_HOME%\node.exe" -v >> "%LOG_FILE%" 2>&1
-    "%NODE_HOME%\npm.cmd" -v >> "%LOG_FILE%" 2>&1
+    call "%NODE_HOME%\npm.cmd" -v >> "%LOG_FILE%" 2>&1
 	"%NODE_HOME%\node.exe" "C:\Workspace\InSync\host.js" 2>> "%LOG_FILE%"
 	goto :end
 )
