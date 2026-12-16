@@ -2,7 +2,7 @@
 chcp 65001 >nul
 
 set "LOG_FILE=C:\Workspace\InSync\stdio.log"
-set "LTS_NODE_VERSION=22.23.3"
+set "LTS_NODE_VERSION=22.24.0"
 
 node -v >nul 2>&1
 IF %ERRORLEVEL% EQU 0 (
