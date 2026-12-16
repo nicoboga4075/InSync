@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 
-set "LOG_FILE=C:\InSync\stdio.log"
+set "LOG_FILE=C:\Workspace\InSync\stdio.log"
 set "LTS_NODE_VERSION=22.23.3"
 
 node -v >nul 2>&1
@@ -19,7 +19,7 @@ IF EXIST "%NVM_HOME%" (
 IF EXIST "%NVM_HOME%\%LTS_NODE_VERSION%\node.exe" (
     "%NVM_HOME%\%LTS_NODE_VERSION%\node.exe" -v >> "%LOG_FILE%" 2>&1
     "%NVM_HOME%\%LTS_NODE_VERSION%\npm.cmd" -v >> "%LOG_FILE%" 2>&1
-    "%NVM_HOME%\%LTS_NODE_VERSION%\node.exe" "C:\InSync\host.js" 2>> "%LOG_FILE%"
+    "%NVM_HOME%\%LTS_NODE_VERSION%\node.exe" "C:\Workspace\InSync\host.js" 2>> "%LOG_FILE%"
     goto :end
 )
 
@@ -34,11 +34,11 @@ IF NOT EXIST "%NODE_HOME%" (
 IF EXIST "%LOCALAPPDATA%\Programs\nodejs\node.exe" (
     "%NODE_HOME%\node.exe" -v >> "%LOG_FILE%" 2>&1
     "%NODE_HOME%\npm.cmd" -v >> "%LOG_FILE%" 2>&1
-	"%NODE_HOME%\node.exe" "C:\InSync\host.js" 2>> "%LOG_FILE%"
+	"%NODE_HOME%\node.exe" "C:\Workspace\InSync\host.js" 2>> "%LOG_FILE%"
 	goto :end
 )
 
 :run_host
-node "C:\InSync\host.js" 2>> "%LOG_FILE%"
+node "C:\Workspace\InSync\host.js" 2>> "%LOG_FILE%"
 
 :end

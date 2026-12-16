@@ -33,7 +33,7 @@ No linter is configured.
 
 - Node.js of `.nvmrc` (22.23.3; 20 or later works), then `npm ci`.
 - Always use an LTS version of Node.js for the builds and the tests (`.nvmrc`, the GitHub workflows, `host.cmd`), never a Current (odd) release; Node 20, past its end of life, stays in the CI build matrix as `lts/iron` (its last LTS release, 20.20.2) for backward compatibility only.
-- Windows only: `host.cmd` and `com.insync.linkedin.json` hard-code `C:\InSync`.
+- Windows only: `host.cmd` and `com.insync.linkedin.json` hard-code `C:\Workspace\InSync`.
 - `npm run build`, then load the folder unpacked from `chrome://extensions` (Developer mode).
 - Native host registration: the registry key `HKCU\Software\Google\Chrome\NativeMessagingHosts\com.insync.linkedin` points to `com.insync.linkedin.json`, whose `allowed_origins` must match the loaded extension ID.
 - `host.cmd` resolves Node (PATH → nvm in `%LOCALAPPDATA%\nvm` → portable Node 22.23.3 download into `%LOCALAPPDATA%\Programs\nodejs`); `host.js` runs `npm install` on start if `node_modules/` is missing.

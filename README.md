@@ -62,7 +62,7 @@ popup.js  --chrome.runtime.connect-->  background.js  --connectNative-->  host.c
 
 2. **Load the unpacked extension in Chrome**
    - Go to `chrome://extensions`, enable **Developer mode**.
-   - Click **Load unpacked** and select the `C:\InSync` folder.
+   - Click **Load unpacked** and select the `C:\Workspace\InSync` folder.
    - Note the extension ID Chrome assigns it.
 
 3. **Register the native messaging host**
