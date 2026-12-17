@@ -25,6 +25,12 @@ html = html.replace(
 fs.writeFileSync(htmlPath, html);
 console.log(`popup.html updated -> v${version} / ${releaseDate}`);
 
+// Update manifest.json (version shown in chrome://extensions)
+const manifestPath = path.join(__dirname, 'manifest.json');
+const manifest = fs.readFileSync(manifestPath, 'utf8');
+fs.writeFileSync(manifestPath, manifest.replace(/("version": ")[^"]*/, `$1${version}`));
+console.log(`manifest.json updated -> v${version}`);
+
 // Update CHANGELOG.md
 const changelogPath = path.join(__dirname, 'CHANGELOG.md');
 let changelog = fs.readFileSync(changelogPath, 'utf8');

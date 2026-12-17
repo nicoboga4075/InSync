@@ -25,7 +25,7 @@ CI runs on GitHub Actions, with Codecov for coverage and SonarCloud for quality.
 | `node --test tests/host.test.js` | One test file; add `--test-name-pattern="formatTime"` for one test |
 | `npm run test:coverage` | c8 with lcov and text reporters (`coverage/lcov.info`) |
 | `npm run changelog` | Regenerate `CHANGELOG.md` |
-| `npm run release -- [patch\|minor\|major\|x.y.z]` | Bump the version, regenerate `CHANGELOG.md` (template `changelog.hbs`), run `update-version.js` (version and date in `popup.html` and `CHANGELOG.md`), then **commit, tag and push**. Never run it unless asked |
+| `npm run release -- [patch\|minor\|major\|x.y.z]` | Bump the version, regenerate `CHANGELOG.md` (template `changelog.hbs`), run `update-version.js` (version and date in `popup.html` and `CHANGELOG.md`, version in `manifest.json`), then **commit, tag and push**. Never run it unless asked |
 
 No linter is configured.
 
@@ -74,7 +74,7 @@ Message flow: `popup.js` ⇄ (`chrome.runtime.connect`, port `"popup"`) ⇄ `bac
 - `extension.pem` (signing key) and `extension.crx` are git-ignored: never commit, copy or share them.
 - `com.insync.linkedin.json` pins the allowed extension ID: changing it breaks the native host for the installed extension.
 - `host.cmd` downloads and runs Node, and `host.js` downloads and writes executables: any URL or path change there needs care (HTTPS only, the extracted entry matched by name).
-- Never edit `dist/` (generated) or hand-edit the version in `popup.html` and `CHANGELOG.md` (written by `npm run release`).
+- Never edit `dist/` (generated) or hand-edit the version in `popup.html`, `manifest.json` and `CHANGELOG.md` (written by `npm run release`).
 - `host.log`, `stdio.log` and `Benchmark.docx` are local files, git-ignored.
 
 ## Glossary
@@ -102,7 +102,7 @@ Start every commit message with the emoji from [gitmoji.dev](https://gitmoji.dev
 - `📝 Document ...` for documentation
 - `🔧 Configure ...` for configuration files
 
-One emoji per commit: pick the one for the main intent of the change. The `Release vX.Y.Z` commits created by `npm run release` keep their format, since `auto-changelog` excludes them through `ignoreCommitPattern: "^Release v"`.
+One emoji per commit: pick the one for the main intent of the change. The commits created by `npm run release` are named `🔖 Release vX.Y.Z`; `auto-changelog` excludes them through `ignoreCommitPattern: "^(🔖 )?Release v"`.
 
 Pull request titles follow the same rule: the gitmoji of the main change, then the title. Dependabot gets `⬆️` from the `commit-message` prefix of `.github/dependabot.yml`.
 
