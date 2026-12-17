@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "InSync",
   "author": "Nicolas BOGALHEIRO",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Analyse LinkedIn profile (https://www.linkedin.com/in/*) and detect inconsistencies",
   "permissions": ["activeTab", "scripting", "nativeMessaging"],
   "host_permissions": ["https://www.linkedin.com/*"],
